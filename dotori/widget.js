@@ -28,6 +28,8 @@
   var st = document.createElement('style'); st.textContent = ".dt,.dw-panel{--page:#EFE8DE;--bg:#FCF7E5;--panel:#FFFDF7;--butter:#F4DC92;--butter-2:#F9EBC1;--ink:#4A2410;--ink-2:#7C4223;--line:#EBDDB0;--user:#7C4223;--user-ink:#FFF8EA;--accent:#9F5528;--accent-ink:#FFFBF2;--muted:#8F7052;--kakao:#FEE500;--kakao-ink:#191600;--shadow:0 12px 34px rgba(74,36,16,.22);color-scheme:light}\n.dt,.dt *,.dw,.dw *,.dw-say{box-sizing:border-box}\n.dt{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--bg);color:var(--ink);font-family:\"Gowun Dodum\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",\"Noto Sans KR\",system-ui,sans-serif;font-size:15.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}\n.dt-top{display:flex;align-items:center;gap:10px;padding:12px 12px 11px 14px;border-bottom:1.5px dashed var(--line)}\n.dt-av{width:40px;height:auto;flex:none}\n.dt-tt{display:flex;flex-direction:column;min-width:0;line-height:1.25}\n.dt-tt b{font-family:\"Jua\",\"Gowun Dodum\",system-ui,sans-serif;font-weight:400;font-size:19px;color:var(--ink-2)}\n.dt-tt span{font-size:12px;color:var(--muted)}\n.dt-badge{margin-left:auto;font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--butter-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}\n.dt-x{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer}\n.dt-top .dt-x:first-of-type{margin-left:auto}\n.dt-badge~.dt-x{margin-left:2px}\n.dt-x:hover{background:var(--butter-2)}\n.dt-vp{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}\n.dt-row{display:flex;gap:8px;align-items:flex-start;min-width:0}\n.dt-row.me{justify-content:flex-end}\n.dt-mini{width:30px;height:auto;flex:none;margin-top:2px}\n.dt-b{padding:10px 13px;border-radius:16px;max-width:84%;min-width:0;white-space:pre-wrap}\n.dt-row.bot .dt-b{background:var(--panel);border:1px solid var(--line);border-top-left-radius:6px}\n.dt-row.me .dt-b{background:var(--user);color:var(--user-ink);border-top-right-radius:6px}\n.dt-row.think .dt-b{color:var(--muted)}\n.dt-dots{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}\n.dt-dots i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:dt-bl 1.1s infinite ease-in-out}\n.dt-dots i:nth-child(2){animation-delay:.15s}.dt-dots i:nth-child(3){animation-delay:.3s}\n@keyframes dt-bl{0%,80%,100%{opacity:.25}40%{opacity:1}}\n.dt-note{font-size:12px;color:var(--muted);text-align:right;margin-top:-7px}\n.dt-chips{display:flex;flex-wrap:wrap;gap:7px;padding-left:38px}\n.dt-chip{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;line-height:1.4;cursor:pointer}\n.dt-chip:hover{background:var(--butter-2)}\n.dt-kk{display:inline-flex;align-items:center;gap:6px;background:var(--kakao);color:var(--kakao-ink);border-radius:999px;padding:7px 13px;font-size:14px;line-height:1.3;text-decoration:none;font-weight:700;white-space:nowrap}\n.dt-kk svg{width:16px;height:16px;flex:none}\n.dt-b .dt-kk{margin-top:9px;white-space:normal}\n.dt-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-top:1px solid var(--line);background:var(--butter-2)}\n.dt-bar span{font-size:12px;color:var(--muted);min-width:0}\n.dt-in{display:flex;gap:8px;align-items:flex-end;padding:10px 14px 6px}\n.dt-in textarea{flex:1;min-width:0;resize:none;border:1.5px solid var(--line);border-radius:20px;padding:10px 14px;font:inherit;font-size:15.5px;line-height:1.45;background:var(--panel);color:var(--ink);max-height:120px}\n.dt-in textarea::placeholder{color:var(--muted)}\n.dt-in textarea:focus{outline:none;border-color:var(--accent)}\n.dt-send{flex:none;height:44px;padding:0 17px;border-radius:22px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:15px;cursor:pointer}\n.dt-send:disabled{opacity:.4;cursor:default}\n.dt-send.stop{background:var(--ink-2)}\n.dt-foot{margin:0;padding:2px 14px 10px;font-size:11.5px;color:var(--muted);text-align:center}\n.dt-fab{display:inline-flex;align-items:center;gap:8px;padding:5px 16px 5px 5px;border-radius:999px;border:0;background:var(--user);color:var(--user-ink);box-shadow:var(--shadow);font-family:\"Jua\",\"Gowun Dodum\",system-ui,sans-serif;font-size:16px;cursor:pointer}\n.dt-fab img{width:42px;height:42px;border-radius:50%;background:var(--butter-2);object-fit:contain;padding:3px}\n\n/* 돌아다니는 도토리 — 자사몰 위에 떠 있는 층 (손님 화면은 가리지 않게 도토리 몸만 눌림) */\n.dw{position:fixed;left:0;top:0;width:64px;height:68px;z-index:2147483000;border:0;padding:0;margin:0;background:transparent;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}\n.dw:focus-visible{outline:3px solid #9F5528;outline-offset:3px;border-radius:50%}\n.dw-body{position:absolute;inset:0;transform-origin:50% 92%;will-change:transform}\n.dw-body img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 4px 3px rgba(74,36,16,.22))}\n.dw-rig{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 4px 3px rgba(74,36,16,.22));will-change:transform}.dw-body .dw-rig img{position:absolute;display:block;max-width:none;object-fit:fill;filter:none;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform}.dw-shadow{position:absolute;left:14px;right:14px;bottom:-4px;height:7px;border-radius:50%;background:rgba(74,36,16,.18);transform-origin:50% 50%}\n.dw-mark{position:absolute;top:-14px;right:-6px;font:700 17px/1 \"Jua\",\"Gowun Dodum\",system-ui,sans-serif;color:#9F5528;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}\n.dw-mark.on{opacity:1;transform:none}\n.dw-dust{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:rgba(160,120,80,.35);pointer-events:none;z-index:2147482999;animation:dw-dust .55s ease-out forwards}\n@keyframes dw-dust{to{opacity:0;transform:var(--t) scale(2.2)}}\n.dw-say{white-space:pre-line;position:fixed;left:0;top:0;z-index:2147483001;max-width:min(240px,calc(100vw - 32px));background:#FFFDF7;color:#4A2410;border:1px solid #EBDDB0;border-radius:14px;padding:8px 12px;font:15px/1.45 \"Gowun Dodum\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",\"Noto Sans KR\",system-ui,sans-serif;box-shadow:0 8px 20px rgba(74,36,16,.16);pointer-events:none;opacity:0;transition:opacity .25s;word-break:keep-all}\n.dw-say.on{opacity:1}\n.dw-panel{position:fixed;z-index:2147483002;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 120px));border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(60,30,10,.32);border:1px solid #EBDDB0;transform-origin:85% 100%;animation:dw-pop .22s ease-out}\n.dw-panel[hidden]{display:none!important}\n@keyframes dw-pop{from{opacity:0;transform:scale(.92) translateY(10px)}}\n@media (max-width:520px){.dw-panel{left:0;right:0;bottom:0;width:100%;height:min(78dvh,620px);border-radius:22px 22px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:#FCF7E5}}\n.dw-call{position:fixed;z-index:2147483000;right:0;bottom:calc(90px + env(safe-area-inset-bottom,0px));border:0;border-radius:14px 0 0 14px;background:#7C4223;color:#FFF8EA;font:15px/1 \"Jua\",\"Gowun Dodum\",system-ui,sans-serif;padding:10px 10px 10px 12px;box-shadow:0 6px 16px rgba(74,36,16,.25);cursor:pointer}\n.dw-call[hidden]{display:none!important}\n.dw-hide{display:block;margin:0 auto;border:0;background:none;color:#8F7052;font:12px/1.4 inherit;text-decoration:underline;cursor:pointer;padding:0 0 8px}\n.dw[hidden]{display:none!important}\n.dt-mini.typing{width:40px;margin-top:-2px;animation:dt-type .32s steps(2,end) infinite}\n@keyframes dt-type{50%{transform:translateY(-1px) rotate(-2deg)}}\n@media (prefers-reduced-motion:reduce){.dt-mini.typing{animation:none}}\n"; document.head.appendChild(st);
 // v6: 그림만 작게, 투명한 버튼의 실제 터치 영역은 축소된 자리에서도 44px 이상.
   st.textContent += `
+.dt-privacy{flex:none;padding-top:0}
+.dt-privacy[hidden]{display:none}
 .dw::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,calc(44px / var(--dw-scale,1)));height:max(100%,calc(44px / var(--dw-scale,1)));transform:translate(-50%,-50%)}
 .dw-say{width:max-content;max-width:none;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#682301;font:12px/1.4 "Jua","Gowun Dodum",system-ui,sans-serif;white-space:nowrap;transition:none;text-shadow:0 1px 2px #FFFDF7,0 -1px 2px #FFFDF7}
 .dw-say.on{animation:none}
@@ -73,7 +75,7 @@
 
   function mount(root, opts) {
     opts = opts || {};
-    var turns = [], busy = false, ctl = null;
+    var turns = [], busy = false, ctl = null, conversationId = '', logging = false;
     root.classList.add('dt');
     root.innerHTML = '';
 
@@ -100,7 +102,21 @@
     var send = el('button', 'dt-send', '보내기'); send.type = 'submit';
     form.appendChild(ta); form.appendChild(send);
     var foot = el('p', 'dt-foot', opts.foot || 'AI 도토리가 답해요 · 틀릴 수 있어요 · 대화는 저장하지 않아요');
-    root.appendChild(top); root.appendChild(vp); root.appendChild(bar); root.appendChild(form); root.appendChild(foot);
+    var privacy = el('p', 'dt-foot dt-privacy', '상담 내용은 30일 보관해요 · 연락처는 가려서 저장해요');
+    privacy.hidden = true;
+    root.appendChild(top); root.appendChild(vp); root.appendChild(bar); root.appendChild(form); root.appendChild(foot); root.appendChild(privacy);
+
+    async function refreshPrivacy() {
+      if (!opts.logStatus) return;
+      try {
+        var enabled = await opts.logStatus();
+        if (enabled && !conversationId) conversationId = crypto.randomUUID();
+        logging = enabled && !!conversationId;
+      } catch (err) { logging = false; }
+      privacy.hidden = !logging;
+      foot.textContent = logging ? 'AI 도토리가 답해요 · 틀릴 수 있어요' :
+        (opts.foot || 'AI 도토리가 답해요 · 틀릴 수 있어요 · 대화는 저장하지 않아요');
+    }
 
     function scroll() { vp.scrollTop = vp.scrollHeight; }
     function botRow() {
@@ -123,7 +139,7 @@
     var chips = el('div', 'dt-chips');
     CHIPS.forEach(function (c) {
       var bt = el('button', 'dt-chip', c); bt.type = 'button';
-      bt.onclick = function () { ta.value = c; submit(); };
+      bt.onclick = function () { ta.value = c; submit('quick'); };
       chips.appendChild(bt);
     });
     vp.appendChild(chips);
@@ -149,7 +165,7 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); if (busy) { ctl && ctl.abort(); return; } submit(); });
     send.disabled = true;
 
-    async function submit() {
+    async function submit(button) {
       var raw = ta.value.trim().slice(0, MAX_IN);
       if (!raw || busy || !opts.ask) return;
       if (chips.parentNode) chips.remove();
@@ -168,7 +184,11 @@
       try {
         var text = await opts.ask(turns.slice(-MAX_TURNS), function (t) {
           got = t; r.row.classList.remove('think'); unType(); setBot(r.b, t, false); scroll();
-        }, ctl.signal);
+        }, ctl.signal, logging ? {
+          id: conversationId,
+          product: /^\/products\/[A-Za-z0-9]{6,24}$/.test(location.pathname) ? location.pathname : '',
+          button: button === 'quick' ? 'quick' : 'send'
+        } : null);
         r.row.classList.remove('think'); unType(); setBot(r.b, text, true);
         turns.push({ role: 'assistant', content: text });
       } catch (e) {
@@ -183,7 +203,7 @@
         setBusy(false); ctl = null; scroll();
       }
     }
-    return { focus: function () { ta.focus(); } };
+    return { focus: function () { ta.focus(); }, refreshPrivacy: refreshPrivacy };
   }
   window.DotoriCS = { mount: mount, mask: mask, KAKAO: KAKAO };
 })();
@@ -235,6 +255,7 @@
     var say = document.createElement('div'); say.className = 'dw-say'; say.setAttribute('role', 'status');
     var sayText = document.createElement('span'); sayText.className = 'dw-say-text'; say.appendChild(sayText);
     var captionSide = '', captionWidth = 0, captionFont = 0;
+    var trackedCaption = null, recentView = null, chatMount;
     var panel = document.createElement('div'); panel.className = 'dw-panel'; panel.hidden = true;
     var call = document.createElement('button'); call.className = 'dw-call'; call.type = 'button'; call.textContent = '도토리 부르기'; call.hidden = true;
     document.body.appendChild(btn); document.body.appendChild(say); document.body.appendChild(panel); document.body.appendChild(call);
@@ -251,6 +272,7 @@
     function showMark(s, ms) { mark.textContent = s; mark.classList.add('on'); clearTimeout(markT); if (ms) markT = setTimeout(function () { mark.classList.remove('on'); }, ms); }
     function hideMark() { mark.classList.remove('on'); }
     function speak(s) {
+      trackedCaption = null;
       say.classList.remove('on'); sayText.textContent = s;
       say.style.visibility = 'hidden'; captionSide = ''; captionWidth = 0;
       void say.offsetWidth; // 같은 글씨도 다음 상품에서 다시 톡 튀어나오게.
@@ -305,11 +327,12 @@
       var bounce = { x: (text.left + text.right - holder.left - holder.right) / 2,
         y: (text.top + text.bottom - holder.top - holder.bottom) / 2 };
       var spot = captionSpot(a, text, viewport, captionSide, bounce);
-      if (!spot) { say.style.visibility = 'hidden'; return; }
+      if (!spot) { say.style.visibility = 'hidden'; return false; }
       captionSide = spot.side; say.dataset.side = spot.side;
       say.style.transform = 'translate(' + (holder.left + spot.left - text.left).toFixed(3) + 'px,' +
         (holder.top + spot.top - text.top).toFixed(3) + 'px)';
       say.style.visibility = 'visible';
+      return true;
     }
     function wave(ms) { st.waveUntil = performance.now() + (ms || 1600); }
     function dust(vx, vy, dx, dy) {
@@ -326,7 +349,7 @@
     var LINES = ['이거 귀여움 ㅋㅋ', '이거 하찮은거임!!', '이거 뭐임 ㅋㅋ', '데려가셈', '작은데 귀여움', '나 이거 좋아함', '이건 좀 웃김', '괜히 눈길 감', '쪼꼬매 ㅋㅋ', '슬쩍 봐보셈', '여기 좀 보셈', '자꾸 보게 됨', '이 느낌 뭐지', '얘 좀 보셈 ㅋㅋ', '손에 쏙이네', '은근 신경 쓰임', '가만히 못 지나침', '작고 소중함', '표정 봐 ㅋㅋ', '혼자 보기 아까움'];
     var NAMED_LINES = [
       { match: /빵/, lines: ['빵인 줄 ㅋㅋ', '빵 모양 뭐임', '빵 좋아하셈?'], next: 0 },
-      { match: /감자/, lines: ['감자 좀 보셈', '감자 표정 ㅋㅋ', '작은 감자 발견'], next: 0 },
+      { match: /감자/, lines: ['감자 좀 보셈', '감자 눈 좀 보셈', '작은 감자 발견'], next: 0 },
       { match: /카피바라/, lines: ['카피바라 뭐임', '카피바라 졸림', '느긋하네 ㅋㅋ'], next: 0 },
       { match: /채소|당근|버섯|표고|가지|브로콜리|대파|배추/, lines: ['채소 모였네', '채소인데 귀여움', '이 채소 뭐임'], next: 0 }
     ];
@@ -341,16 +364,24 @@
     st.tour = null; var tourSeen = {}, tourLast = -1e9, hoverT = 0, hoverA = null, routeAt = location.pathname, introT = 0, tourScroll = -1;
     var CAN_HOVER = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
     function cleanName(s) { return String(s || '').replace(/\[[^\]]*\]/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
-    function keyOf(a) { try { return new URL(a.getAttribute('href'), location.href).pathname; } catch (e) { return ''; } }
+    function keyOf(a) {
+      try {
+        var url = new URL(a.getAttribute('href'), location.href);
+        return url.origin === location.origin && /^\/products\/[A-Za-z0-9]{6,24}$/.test(url.pathname) ? url.pathname : '';
+      } catch (e) { return ''; }
+    }
     function cardOf(a) {
       var li = a.closest('li') || a, r = li.getBoundingClientRect();
       if (r.width < 90 || r.height < 90) return null;
       var name = cleanName((li.innerText || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean)[0]);
-      if (!name || name.length > 30) return null;
-      return { key: keyOf(a), name: name, el: li };
+      var key = keyOf(a);
+      if (!name || !key) return null;
+      return { key: key, name: name, el: li };
     }
     function goTour(c, now) {
       if (!c || st.open || st.hidden || reduce) return;
+      if (opts.learning) opts.learning.prepare([c.key]);
+      trackedCaption = recentView = null;
       measureLane(now);
       var r = c.el.getBoundingClientRect(), sp;
       if (c.page) {   // 상품 화면: 큰 사진 옆 오른쪽 길에서 (휴대폰은 사진 바로 아래 오른쪽 끝)
@@ -374,9 +405,18 @@
       st.face = (r.left + r.width / 2) > st.x + W_ / 2 ? 1 : -1;
       st.poseIndex = (st.poseIndex + 1) % POSES.length;
       st.poseAt = now; st.poseUntil = now + 1700; btn.dataset.pose = POSES[st.poseIndex];
-      face('happy', 1700); speak(nextLine(c.name));
+      face('happy', 1700);
+      if (!opts.learning) { speak(nextLine(c.name)); return; }
+      var tour = st.tour;
+      var waiting = opts.learning.prepare([c.key]);
+      Promise.race([waiting, new Promise(function (resolve) { setTimeout(resolve, 450); })]).then(function () {
+        if (st.tour !== tour || st.open || st.hidden || document.hidden) return;
+        var variant = opts.learning.next(c.key);
+        speak(variant ? variant.text : nextLine(c.name));
+        if (variant) trackedCaption = { variant: variant, anchor: c.el, visibleSince: 0 };
+      });
     }
-    function endTour() { if (!st.tour) return; st.tour = null; st.path = []; st.poseUntil = 0; say.classList.remove('on'); mode('idle', 1200); }
+    function endTour() { if (!st.tour) return; trackedCaption = null; st.tour = null; st.path = []; st.poseUntil = 0; say.classList.remove('on'); mode('idle', 1200); }
     function productInfo() {
       if (!/^\/products\/[A-Za-z0-9]+$/.test(location.pathname)) return null;
       var name = cleanName((document.title || '').split(/\s[-|·]\s/)[0]);
@@ -388,9 +428,36 @@
       [].slice.call(main.querySelectorAll('img')).forEach(function (im) { var r = im.getBoundingClientRect(); if (r.width > 220 && r.top < innerHeight * 0.7 && r.bottom > 80 && r.width > bw) { bw = r.width; big = im; } });
       if (big) { info.el = big; goTour(info, performance.now()); }
     }
-    function pageReady() { clearTimeout(introT); introT = setTimeout(productIntro, 1200); }
-    function routeCheck() { if (location.pathname !== routeAt) { routeAt = location.pathname; tourSeen = {}; endTour(); clearTimeout(introT); setTimeout(pageReady, 1500); } }
+    function pageReady() {
+      if (opts.learning && !reduce) {
+        var keys = new Set();
+        var product = productInfo();
+        if (product) keys.add(product.key);
+        document.querySelectorAll('a[href*="/products/"]').forEach(function (a) {
+          if (keys.size >= 8) return;
+          var key = keyOf(a), r = a.getBoundingClientRect();
+          if (key && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight) keys.add(key);
+        });
+        opts.learning.prepare(Array.from(keys));
+      }
+      clearTimeout(introT); introT = setTimeout(productIntro, 1200);
+    }
+    function routeCheck() { if (location.pathname !== routeAt) { routeAt = location.pathname; recentView = null; tourSeen = {}; endTour(); clearTimeout(introT); setTimeout(pageReady, 1500); } }
     setInterval(routeCheck, 700); setTimeout(pageReady, 1400);
+    if (opts.learning) {
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href*="/products/"]');
+        var view = recentView;
+        if (!e.isTrusted || !a || !view || document.hidden || st.open || st.hidden ||
+            view.path !== location.pathname || performance.now() > view.until || keyOf(a) !== view.variant.key) return;
+        recentView = null;
+        view.accepted.then(function (ok) { if (ok) opts.learning.click(view.variant); });
+      }, true);
+      document.addEventListener('visibilitychange', function () {
+        if (trackedCaption) trackedCaption.visibleSince = 0;
+        if (document.hidden) recentView = null;
+      });
+    }
     if (CAN_HOVER) {
       document.addEventListener('pointerover', function (e) {
         var a = e.target && e.target.closest && e.target.closest('a[href*="/products/"]');
@@ -636,8 +703,19 @@
         btn.style.setProperty('--dw-scale', (st.sc || 1).toFixed(3));
         btn.style.transform = 'translate(' + st.x.toFixed(1) + 'px,' + vy.toFixed(1) + 'px) scale(' + (st.sc || 1).toFixed(3) + ')';
         if (say.classList.contains('on')) {
-          placeCaption();
-          if (now > st.sayUntil) say.classList.remove('on');
+          var visible = placeCaption();
+          if (trackedCaption) {
+            var anchor = trackedCaption.anchor.getBoundingClientRect();
+            if (!visible || document.hidden || anchor.bottom <= 0 || anchor.top >= H ||
+                anchor.right <= 0 || anchor.left >= W) trackedCaption.visibleSince = 0;
+            else if (!trackedCaption.visibleSince) trackedCaption.visibleSince = now;
+            else if (now < st.sayUntil && now - trackedCaption.visibleSince >= 350 && opts.learning.human()) {
+              var variant = trackedCaption.variant;
+              recentView = { variant: variant, path: location.pathname, until: now + 15000, accepted: opts.learning.view(variant) };
+              trackedCaption = null;
+            }
+          }
+          if (now > st.sayUntil) { say.classList.remove('on'); trackedCaption = null; }
         }
       }
       requestAnimationFrame(frame);
@@ -646,12 +724,15 @@
 
     function openChat() {
       if (!st.mounted) {
-        window.DotoriCS.mount(panel, { img: IMG, typingImg: opts.typingImg, badge: opts.badge, ask: opts.ask, closable: true, onClose: closeChat });
+        chatMount = window.DotoriCS.mount(panel, { img: IMG, typingImg: opts.typingImg, badge: opts.badge, ask: opts.ask,
+          logStatus: opts.logStatus, closable: true, onClose: closeChat });
         var hide = document.createElement('button'); hide.type = 'button'; hide.className = 'dw-hide'; hide.textContent = '도토리 잠깐 숨기기';
         hide.onclick = hideAll; panel.appendChild(hide);
         st.mounted = true;
       }
       st.open = true; btn.hidden = true; say.classList.remove('on'); panel.hidden = false;
+      trackedCaption = recentView = null;
+      chatMount.refreshPrivacy();
       var ta = panel.querySelector('textarea'); if (ta && innerWidth > 520) ta.focus();
     }
     function closeChat() { panel.hidden = true; st.open = false; btn.hidden = st.hidden; if (!st.hidden) { st.jump = performance.now(); speak('또 눌러주셈 ㅋㅋ'); face('happy', 1600); wave(1600); } }
@@ -670,13 +751,107 @@
   window.DotoriWander = DotoriWander;
 })();
 
-  async function ask(turns, onText, signal) {
-    var r = await fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ turns: turns }), signal: signal });
-    var j = await r.json();
+  async function post(payload, signal, keepalive) {
+    var r = await fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload), signal: signal, keepalive: !!keepalive });
+    return r.json();
+  }
+
+  async function ask(turns, onText, signal, chatLog) {
+    var payload = { turns: turns };
+    if (chatLog) payload.chatLog = chatLog;
+    var j = await post(payload, signal);
     if (j.error) throw { code: j.error === 'limit' ? 'limit' : j.error };
     if (!j.text || !String(j.text).trim()) throw { code: 'empty' };   // 빈 답은 말풍선 대신 카톡 안내로
     onText(j.text); return j.text;
   }
-  function start() { window.DotoriWander({ img: IMG, rig: RIG, typingImg: TYPING, ask: ask }); }
+  async function logStatus() {
+    var response = await fetch(EXEC, { cache: 'no-store' });
+    return (await response.json()).chatLog === true;
+  }
+
+  function productLearning() {
+    var pairs = new Map(), pending = new Map(), human = false;
+    var bot = navigator.webdriver || /bot|crawler|spider|headless|preview|slurp|facebookexternalhit/i.test(navigator.userAgent || '');
+    var signals = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
+    function markHuman(event) {
+      if (!event.isTrusted) return;
+      human = true;
+      signals.forEach(function (type) { window.removeEventListener(type, markHuman, true); });
+    }
+    if (!bot) signals.forEach(function (type) { window.addEventListener(type, markHuman, { capture: true, passive: true }); });
+
+    function prepare(keys) {
+      if (bot || document.hidden) return Promise.resolve();
+      var now = Date.now();
+      var missing = keys.filter(function (key) {
+        return !pending.has(key) && (!pairs.has(key) || pairs.get(key).until <= now);
+      });
+      if (missing.length) {
+        var request = post({ op: 'blurbs', items: missing.map(function (key) { return { key: key }; }) })
+          .catch(function () { return null; })
+          .then(function (answer) {
+            var items = answer && answer.learning === true && Array.isArray(answer.items) ? answer.items : [];
+            missing.forEach(function (key) {
+              var existing = pairs.get(key);
+              var item = items.find(function (i) { return i && i.key === key; });
+              var valid = item && /^[0-9a-f]{8}$/.test(item.h) && Array.isArray(item.lines) && item.lines.length === 2 &&
+                item.lines.every(function (line) {
+                  return typeof line === 'string' && line.length >= 4 && line.length <= 32 && !/가격|매장가|판매가|원가|자수|표정|사장님\s*실측|\d[\d.,]*\s*원|₩/.test(line);
+                });
+              pairs.set(key, {
+                item: valid ? item : null,
+                next: valid && existing && existing.item && existing.item.h === item.h ? existing.next : (Math.random() < .5 ? 0 : 1),
+                until: Date.now() + (valid ? 60000 : 15000)
+              });
+              pending.delete(key);
+            });
+          });
+        missing.forEach(function (key) { pending.set(key, request); });
+      }
+      return Promise.all(keys.map(function (key) { return pending.get(key); }));
+    }
+
+    function next(key) {
+      var pair = pairs.get(key);
+      if (!pair || !pair.item || pair.until <= Date.now()) return null;
+      var i = pair.next;
+      pair.next = 1 - i;
+      return { key: key, h: pair.item.h, i: i, text: pair.item.lines[i] };
+    }
+
+    async function event(variant, what) {
+      if (!human || !navigator.locks) return false;
+      var key = 'dotori-learning:' + variant.key + ':' + variant.h;
+      try {
+        return await navigator.locks.request(key, async function () {
+          var claim = localStorage.getItem(key);
+          if (what === 'show') {
+            if (document.hidden) return false;
+            if (claim === 'shown:' + variant.i) return true;
+            if (claim !== null) return false;
+            localStorage.setItem(key, 'pending:' + variant.i);
+          } else {
+            if (claim !== 'shown:' + variant.i) return false;
+            localStorage.setItem(key, 'clicked:' + variant.i);
+          }
+          var reply = await post({ op: 'ev', key: variant.key, h: variant.h, i: variant.i, ev: what }, undefined, true);
+          if (!reply || reply.ok !== true) {
+            var pair = pairs.get(variant.key);
+            if (pair && pair.item && pair.item.h === variant.h) pair.until = 0;
+            return false;
+          }
+          if (what === 'show') localStorage.setItem(key, 'shown:' + variant.i);
+          return true;
+        });
+      } catch (err) { return false; }
+    }
+
+    return { prepare: prepare, next: next, human: function () { return human; },
+      view: function (variant) { return event(variant, 'show'); },
+      click: function (variant) { return event(variant, 'click'); } };
+  }
+
+  function start() { window.DotoriWander({ img: IMG, rig: RIG, typingImg: TYPING, ask: ask, logStatus: logStatus, learning: productLearning() }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

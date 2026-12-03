@@ -6,13 +6,12 @@ const {execFileSync}=require('node:child_process');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
 const current=fs.readFileSync(path.join(root,'dotori/widget.js'),'utf8').replace(/\r\n/g,'\n');
-const v6=fs.readFileSync(path.join(root,'dotori/widget_v6.js'),'utf8');
+const v6=fs.readFileSync(path.join(root,'dotori/widget_v6.js'),'utf8').replace(/\r\n/g,'\n');
 const original=execFileSync('git',['show','a6918a8:dotori/widget.js'],{cwd:root,encoding:'utf8'}).replace(/\r\n/g,'\n');
 
-test('the default entry serves the approved e1c121a v6 directly',()=>{
+test('the archived v6 remains identical to the approved e1c121a build',()=>{
   const approved=execFileSync('git',['show','e1c121a:dotori/widget_v6.js'],{cwd:root,encoding:'utf8'}).replace(/\r\n/g,'\n');
-  assert.equal(v6.replace(/\r\n/g,'\n'),approved);
-  assert.equal(current,approved);
+  assert.equal(v6,approved);
 });
 
 test('all queries use the same duplicate-load guard without appending another script',()=>{
