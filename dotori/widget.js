@@ -83,7 +83,7 @@
     var av = el('img', 'dt-av'); av.src = opts.img; av.alt = '';
     var tt = el('div', 'dt-tt');
     tt.appendChild(el('b', null, '도토리 상담원'));
-    tt.appendChild(el('span', null, '무무토리 상점 · AI가 바로 답해요'));
+    tt.appendChild(el('span', null, '무무토리 상점 · 도토리에게 물어보세요'));
     top.appendChild(av); top.appendChild(tt);
     if (opts.badge) top.appendChild(el('span', 'dt-badge', opts.badge));
     if (opts.closable) {
@@ -130,6 +130,24 @@
       var p = splitTag(raw);
       b.textContent = p.text;
       if (done && p.kakao) { b.appendChild(document.createElement('br')); b.appendChild(kakaoLink('카카오톡으로 이어서 상담하기')); }
+    }
+    function setFallback(b, question, reachedLimit) {
+      var label = '고객센터';
+      var path = '/help';
+      if (/주문\s*(?:번호|조회|내역|상태|취소|변경|확인)|배송\s*(?:조회|상태|주소)|송장|운송장/.test(question)) {
+        label = '비회원 주문 조회';
+        path = '/auth/guest';
+      } else if (/매장|오프라인|영업\s*시간|찾아가는\s*길/.test(question)) {
+        label = '오프라인 매장 안내';
+        path = '/cmj9dn5orm8zd0qr97y14ehc3';
+      }
+      b.textContent = reachedLimit ? '오늘은 도토리가 많이 답해서 잠깐 쉬어요.' : '지금은 도토리가 답하기 어려워요.';
+      var link = el('a', 'dt-kk', label);
+      link.href = 'https://mumutori.com' + path;
+      b.appendChild(el('br'));
+      b.appendChild(link);
+      b.appendChild(el('br'));
+      b.appendChild(kakaoLink('카카오톡으로 이어서 상담하기'));
     }
     function addMe(text, masked) {
       var row = el('div', 'dt-row me'); row.appendChild(el('div', 'dt-b', text)); vp.appendChild(row);
@@ -197,8 +215,7 @@
         if (code === 'cancelled' && got) { setBot(r.b, got, true); turns.push({ role: 'assistant', content: got }); }
         else if (code === 'cancelled') { r.row.remove(); turns.pop(); }
         else if (code === 'not_granted') { setBot(r.b, 'AI 답하기를 허용하지 않아서 도토리가 답할 수 없어요.\n화면을 새로 열면 다시 물어봐요.', false); turns.pop(); }
-        else if (code === 'limit') { setBot(r.b, '오늘은 도토리가 많이 답해서 잠깐 쉬어요.\n카카오톡 상담으로 남겨 주시면 차례로 답해 드릴게요. [카톡]', true); turns.pop(); }
-        else { setBot(r.b, '지금은 도토리가 답하기 어려워요.\n카카오톡 상담으로 남겨 주시면 차례로 답해 드릴게요. [카톡]', true); turns.pop(); }
+        else { setFallback(r.b, safe, code === 'limit'); turns.pop(); }
       } finally {
         setBusy(false); ctl = null; scroll();
       }
