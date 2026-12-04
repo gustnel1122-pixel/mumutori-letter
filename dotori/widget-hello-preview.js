@@ -7,10 +7,36 @@
   if (!window.DotoriWidgetSafePosition) {
     window.DotoriWidgetSafePosition = true;
     var safeSource, safeProbe, safeDX = 0, safeDY = 0, safeAt = -1, safeButtons = [];
-    function safePosition(now) {
+    var purchaseControls = '[data-purchase-buttons="fixed-bar"],button[class*="PurchaseButton_button"],' +
+      'button[class*="TossPayButton_button"],#productBundlerContainer :is(button,[role="button"],[class*="_icon-wrapper_"])';
+    function productObstacles(left, top, right, bottom) {
+      return Array.from(document.querySelectorAll(purchaseControls)).flatMap(function (control) {
+        var rect = control.getBoundingClientRect();
+        if (rect.width && rect.height && rect.right > left && rect.left < right && rect.bottom > top &&
+            rect.top < bottom && getComputedStyle(control).visibility === 'visible') return [rect];
+        return [];
+      });
+    }
+    function clearY(x, y, width, height, top, bottom, obstacles) {
+      var nearby = obstacles.filter(function (rect) { return x < rect.right + 8 && x + width > rect.left - 8; });
+      function clear(candidate) {
+        return candidate >= top && candidate + height <= bottom && !nearby.some(function (rect) {
+          return candidate < rect.bottom + 8 && candidate + height > rect.top - 8;
+        });
+      }
+      if (clear(y)) return y;
+      var candidates = nearby.flatMap(function (rect) { return [rect.top - height - 8, rect.bottom + 8]; });
+      candidates.sort(function (a, b) { return Math.abs(a - y) - Math.abs(b - y); });
+      return candidates.find(clear);
+    }
+    var callOffset = 0;
+    function safePosition(now, afterAnimation) {
       var node = document.querySelector('.dw');
-      if (node && !node.hidden) {
-        if (node !== safeSource) { safeSource = node; safeDX = safeDY = 0; }
+      var mobileProduct = innerWidth < 760 && /^\/products\/[^/]+/.test(location.pathname);
+      // A current widget calls this immediately after positioning its animated body.
+      if (!afterAnimation && mobileProduct && node && !node.hidden && node.dataset.safePosition === 'frame') return;
+      var call = document.querySelector('.dw-call:not([hidden])');
+      if ((node && !node.hidden) || (call && (mobileProduct || callOffset || call.style.visibility))) {
         if (!safeProbe && document.body) {
           safeProbe = document.createElement('i');
           safeProbe.id = 'dotori-safe-inset';
@@ -22,38 +48,67 @@
         var right = Math.min(doc.clientWidth, left + (vv ? vv.width : innerWidth));
         var bottom = Math.min(doc.clientHeight, top + (vv ? vv.height : innerHeight));
         var inset = safeProbe ? safeProbe.getBoundingClientRect().height : 0;
-        var bounds = node.getBoundingClientRect();
-        var minX = bounds.left, minY = bounds.top, maxX = bounds.right, maxY = bounds.bottom;
-        Array.prototype.forEach.call(node.querySelectorAll('.dw-body img'), function (img) {
-          var r = img.getBoundingClientRect();
-          minX = Math.min(minX, r.left); minY = Math.min(minY, r.top);
-          maxX = Math.max(maxX, r.right); maxY = Math.max(maxY, r.bottom);
-        });
-        var width = maxX - minX, height = maxY - minY;
-        var x = Math.max(left + 16, Math.min(minX - safeDX, right - width - (right - left >= 1024 ? 96 : 56)));
-        var y = Math.max(top + 16, Math.min(minY - safeDY, bottom - height - 88 - inset));
-        if (now - safeAt > 500) {
-          safeAt = now; safeButtons = [];
-          Array.prototype.forEach.call(document.querySelectorAll('button,a,[role="button"]'), function (el) {
-            if (el.closest('.dw,.dw-panel,.dw-say,.dw-call')) return;
-            var r = el.getBoundingClientRect(), p = el, fixed = false;
-            if (!r.width || !r.height || r.bottom < bottom - 220 || r.top >= bottom) return;
-            for (var i = 0; p && i < 5; i++, p = p.parentElement) {
-              var position = getComputedStyle(p).position;
-              if (position === 'fixed' || position === 'sticky') { fixed = true; break; }
-            }
-            if (fixed) safeButtons.push(r);
-          });
+        var obstacles = mobileProduct ? productObstacles(left, top, right, bottom) : [];
+        if (call) {
+          var callRect = call.getBoundingClientRect(), originalTop = callRect.top - callOffset;
+          var callY = obstacles.length ? clearY(callRect.left, originalTop, callRect.width, callRect.height,
+            top, bottom - inset, obstacles) : originalTop;
+          callOffset = callY === undefined ? 0 : callY - originalTop;
+          call.style.translate = callOffset ? '0 ' + callOffset + 'px' : '';
+          call.style.visibility = callY === undefined ? 'hidden' : '';
         }
-        safeButtons.forEach(function (r) {
-          if (x < r.right + 12 && x + width > r.left - 12 && y < r.bottom + 12 && y + height > r.top - 12) y = Math.max(top + 16, r.top - height - 12);
-        });
-        safeDX += x - minX; safeDY += y - minY;
-        node.style.translate = safeDX.toFixed(2) + 'px ' + safeDY.toFixed(2) + 'px';
+        if (node && !node.hidden) {
+          if (node !== safeSource) { safeSource = node; safeDX = safeDY = 0; }
+          var bounds = node.getBoundingClientRect();
+          var minX = bounds.left, minY = bounds.top, maxX = bounds.right, maxY = bounds.bottom;
+          Array.prototype.forEach.call(node.querySelectorAll('.dw-body img'), function (img) {
+            var r = img.getBoundingClientRect();
+            minX = Math.min(minX, r.left); minY = Math.min(minY, r.top);
+            maxX = Math.max(maxX, r.right); maxY = Math.max(maxY, r.bottom);
+          });
+          var width = maxX - minX, height = maxY - minY;
+          var x = Math.max(left + 16, Math.min(minX - safeDX, right - width - (right - left >= 1024 ? 96 : 56)));
+          var y = Math.max(top + 16, Math.min(minY - safeDY, bottom - height - 88 - inset));
+          if (now - safeAt > 500) {
+            safeAt = now; safeButtons = [];
+            Array.prototype.forEach.call(document.querySelectorAll('button,a,[role="button"]'), function (el) {
+              if (el.closest('.dw,.dw-panel,.dw-say,.dw-call')) return;
+              var r = el.getBoundingClientRect(), p = el, fixed = false;
+              if (!r.width || !r.height || r.bottom < bottom - 220 || r.top >= bottom) return;
+              for (var i = 0; p && i < 5; i++, p = p.parentElement) {
+                var position = getComputedStyle(p).position;
+                if (position === 'fixed' || position === 'sticky') { fixed = true; break; }
+              }
+              if (fixed) safeButtons.push(r);
+            });
+          }
+          safeButtons.forEach(function (r) {
+            if (x < r.right + 12 && x + width > r.left - 12 && y < r.bottom + 12 && y + height > r.top - 12) y = Math.max(top + 16, r.top - height - 12);
+          });
+          if (obstacles.length) {
+            // The transparent hit area is at least 44px, even when the drawing is smaller.
+            var hitX = Math.min(0, bounds.left - minX + (bounds.width - 44) / 2);
+            var hitTop = Math.min(0, bounds.top - minY + (bounds.height - 44) / 2);
+            var hitRight = Math.max(width, bounds.right - minX + (44 - bounds.width) / 2);
+            var hitBottom = Math.max(height, bounds.bottom - minY + (44 - bounds.height) / 2);
+            var safeY = clearY(x + hitX, y + hitTop, hitRight - hitX, hitBottom - hitTop,
+              top + 8, bottom - inset - 8, obstacles);
+            node.style.visibility = safeY === undefined ? 'hidden' : '';
+            if (safeY !== undefined) y = safeY - hitTop;
+          } else if (node.style.visibility) {
+            node.style.visibility = '';
+          }
+          safeDX += x - minX; safeDY += y - minY;
+          node.style.translate = safeDX.toFixed(2) + 'px ' + safeDY.toFixed(2) + 'px';
+        }
       }
-      requestAnimationFrame(safePosition);
     }
-    requestAnimationFrame(safePosition);
+    window.DotoriWidgetSafePosition = function (now) { safePosition(now, true); };
+    function updateSafePosition(now) {
+      safePosition(now, false);
+      requestAnimationFrame(updateSafePosition);
+    }
+    requestAnimationFrame(updateSafePosition);
   }
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
   if (window.DotoriHelloPreview) return;

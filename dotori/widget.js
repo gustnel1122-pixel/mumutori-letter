@@ -241,6 +241,7 @@
     var btn = document.createElement('button');
     btn.className = 'dw'; btn.dataset.version = 'v6'; btn.type = 'button'; btn.setAttribute('aria-label', 'AI 도토리 상담 열기');
     btn.style.width = W_ + 'px'; btn.style.height = H_ + 'px'; btn.style.transformOrigin = '50% 100%';
+    btn.dataset.safePosition = 'frame';
     var R = {};
     if (RIG) {
       btn.innerHTML = '<span class="dw-shadow"></span><span class="dw-body"><span class="dw-rig">' +
@@ -719,6 +720,9 @@
 
         btn.style.setProperty('--dw-scale', (st.sc || 1).toFixed(3));
         btn.style.transform = 'translate(' + st.x.toFixed(1) + 'px,' + vy.toFixed(1) + 'px) scale(' + (st.sc || 1).toFixed(3) + ')';
+        if (W < 760 && /^\/products\/[^/]+/.test(location.pathname) && typeof window.DotoriWidgetSafePosition === 'function') {
+          window.DotoriWidgetSafePosition(now);
+        }
         if (say.classList.contains('on')) {
           var visible = placeCaption();
           if (trackedCaption) {
