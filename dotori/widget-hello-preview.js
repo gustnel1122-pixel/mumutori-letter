@@ -29,14 +29,27 @@
       candidates.sort(function (a, b) { return Math.abs(a - y) - Math.abs(b - y); });
       return candidates.find(clear);
     }
-    var callOffset = 0;
+    function clearPlacement(box, viewport, obstacles) {
+      var options = obstacles.flatMap(function (rect) {
+        return [rect.left - box.width - 8, rect.right + 8];
+      });
+      options.sort(function (a, b) { return Math.abs(a - box.x) - Math.abs(b - box.x); });
+      options.unshift(box.x);
+      for (var i = 0; i < options.length; i++) {
+        var x = options[i];
+        if (x < viewport.left || x + box.width > viewport.right) continue;
+        var y = clearY(x, box.y, box.width, box.height, viewport.top, viewport.bottom, obstacles);
+        if (y !== undefined) return { x: x, y: y };
+      }
+    }
+    var callX = 0, callY = 0;
     function safePosition(now, afterAnimation) {
       var node = document.querySelector('.dw');
       var mobileProduct = innerWidth < 760 && /^\/products\/[^/]+/.test(location.pathname);
       // A current widget calls this immediately after positioning its animated body.
       if (!afterAnimation && mobileProduct && node && !node.hidden && node.dataset.safePosition === 'frame') return;
       var call = document.querySelector('.dw-call:not([hidden])');
-      if ((node && !node.hidden) || (call && (mobileProduct || callOffset || call.style.visibility))) {
+      if ((node && !node.hidden) || (call && (mobileProduct || callX || callY || call.style.visibility))) {
         if (!safeProbe && document.body) {
           safeProbe = document.createElement('i');
           safeProbe.id = 'dotori-safe-inset';
@@ -50,12 +63,15 @@
         var inset = safeProbe ? safeProbe.getBoundingClientRect().height : 0;
         var obstacles = mobileProduct ? productObstacles(left, top, right, bottom) : [];
         if (call) {
-          var callRect = call.getBoundingClientRect(), originalTop = callRect.top - callOffset;
-          var callY = obstacles.length ? clearY(callRect.left, originalTop, callRect.width, callRect.height,
-            top, bottom - inset, obstacles) : originalTop;
-          callOffset = callY === undefined ? 0 : callY - originalTop;
-          call.style.translate = callOffset ? '0 ' + callOffset + 'px' : '';
-          call.style.visibility = callY === undefined ? 'hidden' : '';
+          var callRect = call.getBoundingClientRect();
+          var callBox = { x: callRect.left - callX, y: callRect.top - callY,
+            width: callRect.width, height: callRect.height };
+          var callSpot = obstacles.length ? clearPlacement(callBox,
+            { left: left, right: right, top: top, bottom: bottom - inset }, obstacles) : callBox;
+          callX = callSpot ? callSpot.x - callBox.x : 0;
+          callY = callSpot ? callSpot.y - callBox.y : 0;
+          call.style.translate = callX || callY ? callX + 'px ' + callY + 'px' : '';
+          call.style.visibility = callSpot ? '' : 'hidden';
         }
         if (node && !node.hidden) {
           if (node !== safeSource) { safeSource = node; safeDX = safeDY = 0; }
@@ -91,10 +107,10 @@
             var hitTop = Math.min(0, bounds.top - minY + (bounds.height - 44) / 2);
             var hitRight = Math.max(width, bounds.right - minX + (44 - bounds.width) / 2);
             var hitBottom = Math.max(height, bounds.bottom - minY + (44 - bounds.height) / 2);
-            var safeY = clearY(x + hitX, y + hitTop, hitRight - hitX, hitBottom - hitTop,
-              top + 8, bottom - inset - 8, obstacles);
-            node.style.visibility = safeY === undefined ? 'hidden' : '';
-            if (safeY !== undefined) y = safeY - hitTop;
+            var spot = clearPlacement({ x: x + hitX, y: y + hitTop, width: hitRight - hitX, height: hitBottom - hitTop },
+              { left: left + 8, right: right - 8, top: top + 8, bottom: bottom - inset - 8 }, obstacles);
+            node.style.visibility = spot ? '' : 'hidden';
+            if (spot) { x = spot.x - hitX; y = spot.y - hitTop; }
           } else if (node.style.visibility) {
             node.style.visibility = '';
           }
