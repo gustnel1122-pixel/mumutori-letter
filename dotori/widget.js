@@ -75,7 +75,7 @@
 
   function mount(root, opts) {
     opts = opts || {};
-    var turns = [], busy = false, ctl = null, conversationId = '', logging = false;
+    var turns = [], busy = false, ctl = null, conversationId = '', logging = false, privacyReady = null;
     root.classList.add('dt');
     root.innerHTML = '';
 
@@ -106,8 +106,11 @@
     privacy.hidden = true;
     root.appendChild(top); root.appendChild(vp); root.appendChild(bar); root.appendChild(form); root.appendChild(foot); root.appendChild(privacy);
 
-    async function refreshPrivacy() {
-      if (!opts.logStatus) return;
+    function refreshPrivacy() {
+      if (!opts.logStatus) return Promise.resolve();
+      return (privacyReady = checkPrivacy());
+    }
+    async function checkPrivacy() {
       try {
         var enabled = await opts.logStatus();
         if (enabled && !conversationId) conversationId = crypto.randomUUID();
@@ -200,6 +203,8 @@
       ctl = new AbortController(); setBusy(true);
       var got = '';
       try {
+        // 창을 열자마자 물어도 '기록 켜짐' 확인(안내 문구 표시)이 끝난 뒤에 보낸다(최대 4초)
+        if (privacyReady) await Promise.race([privacyReady, new Promise(function (ok) { setTimeout(ok, 4000); })]);
         var text = await opts.ask(turns.slice(-MAX_TURNS), function (t) {
           got = t; r.row.classList.remove('think'); unType(); setBot(r.b, t, false); scroll();
         }, ctl.signal, logging ? {
