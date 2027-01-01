@@ -275,7 +275,7 @@ $('[data-mine]').addEventListener('click',async()=>{if(mine){await picture('가'
 root.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)hit('link_go_'+a.dataset.k.replace(/\W/g,'_'))});
 /* 휴대폰 자판이 올라오면 적는 칸이 가려지지 않게 */
 form.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=='checkbox'&&innerWidth<700)setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:still?'auto':'smooth'}),320)});
-{const bx=document.createElement('div');bx.innerHTML='<a class="btn" style="margin-top:22px" href="mailto:acorn@mumutori.com?subject='+encodeURIComponent('무무토리 컴퍼니에 제안해요')+'">메일로 제안 보내기</a><p class="pr" style="text-align:center">acorn@mumutori.com</p>';form.replaceWith(bx);$('#p-work .wk q').textContent='하고 싶은 이야기를 메일로 보내 주세요. 읽고 답장할게요.';$('#p-work .pp-tab small').textContent='제안은 메일로 받아요'}
+{const bx=document.createElement('div');bx.innerHTML='<a class="btn" style="margin-top:22px" href="mailto:acorn@mumutori.com?subject='+encodeURIComponent('무무토리 컴퍼니에 제안해요')+'">메일로 제안 보내기</a><p class="pr" style="text-align:center">acorn@mumutori.com</p>';form.replaceWith(bx);$('#p-work .wk q').textContent='하고 싶은 이야기를 메일로 보내 주세요. 읽고 답장할게요.';$('#p-work .pp-tab small').textContent='제안은 메일로 받아요';$('#p-work .pp-tab b').textContent='문의하기';const kk=$('#p-work [data-k=kakao]');if(kk)kk.remove()}
 sw();intro();
 return{items:fresh,destroy(){AC.abort();stopHint();clearTimeout(sauto);try{snd.x&&snd.x.close();snd.x=null}catch(e){}host.remove();document.documentElement.classList.remove('lt-on')}};
 }
